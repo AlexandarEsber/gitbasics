@@ -1,0 +1,93 @@
+% LaTeX Template für Abgaben an der Universität Stuttgart
+% Autor: Sandro Speth
+% Bei Fragen: Sandro.Speth@iste.uni-stuttgart.de
+%-----------------------------------------------------------
+% Hauptmodul des Templates: Hier können andere Dateien eingebunden werden
+% oder Inhalte direkt rein geschrieben werden.
+% Kompiliere dieses Modul um eine PDF zu erzeugen.
+
+% Dokumentenart. Ersetze 12pt, falls die Schriftgröße anzupassen ist.
+\documentclass{beamer}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}    % Korrekte Ausgabe von Umlauten
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{graphicx}
+\usetikzlibrary{automata,positioning,arrows,arrows.meta}
+
+% Einbinden der Pakete, des Headers und der Formatierung.
+% Mit den \include und \input Befehlen können Dateien eingebunden werden:
+% \include: Fügt einen Seitenumbruch nach dem Text ein
+% \input: Fügt KEINEN Seitenumbruch nach dem Text ein
+
+% Counter für das Blatt und die Aufgabennummer.
+% Ersetze die Nummer des Übungsblattes und die Nummer der Aufgabe
+% den Anforderungen entsprechend.
+% Definiert werden die Counter in FormatAndHeader.tex
+% Beachte:
+% \setcounter{countername}{number}: Legt den Wert des Counters fest
+% \stepcounter{countername}: Erhöht den Wert des Counters um 1.
+
+% Beginn des eigentlichen Dokuments
+\begin{document}
+% Nutze den \exercise{Aufgabenname} Befehl, um eine neue Aufgabe zu beginnen.
+% Möchtest du eine Aufgabe in der Nummerierung überspringen, schreibe vor der Aufgabe: \stepcounter{exnum}
+% Möchtest du die Nummer einer Aufgabe auf eine beliebige Zahl x setzen, schreibe vor der Aufgabe: \setcounter{exnum}{x}
+
+\begin{frame}{CI/CD Pipeline}
+    \begin{itemize}
+        \item GitLab Runner für CI. Muss von Admin bereitgestellt werden. Aktuell nicht Verfügbar/Sichtbar.\\
+        Wenn verfügbar, dann Erstellen der .yml. GitLab stellt eigenen Editor bereit mit Templates.
+        \item Warten auf Rückmeldung von Betreuern für CD. Evtl. Docker auf Fraunhofer Server oder ähnliche Tools wie Dokploy usw.
+        Wenn verfügbar, dann Erstellen einer Docker-Compose oder ähnliches.
+        Aktuellster Build dann immer in Betrieb und manuell testbar.
+        \item Damit werden nach jedem Commit/Merge tests automatisch ausgeführt und schlechter Code nicht gemerged.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/pipeline.PNG}\\
+    So könnte die Pipeline dann auf GitLab aussehen
+\end{frame}
+
+\begin{frame}
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/pipeline_editor.PNG}\\
+    Das ist der Editor auf GitLab.
+\end{frame}
+
+\begin{frame}{Code-Qualität}
+    \begin{itemize}
+        \item SonarQube in CI Pipeline für statische Codeanalyse und Reports. Oder bzw. zusätzlich direkt als Plugin/Extension in IntelliJ/VS Code. Zusätzlich Einsatz von Linter in der IDE vor der CI/CD Pipeline (ESLint, CheckStyle).
+        \item StyleGuide für die richtige und einheitliche Formatierung von Code für die Linter. Hier könnten wir die Google Style Guides verwenden, die Anastasiia in der Präsentation erwähnt hat. Gibt es für verschiedene Sprachen: https://github.com/google/styleguide
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Code-Qualität}
+    \begin{itemize}
+        \item JaCoCo oder ähnliche tools für Abdeckung und Integration in SonarQube. Kann verhindern, dass neuer Code, der evtl. nicht getestet wurde, auf dem Branch landet. (Technologieabhängig)
+        \item pre-commit-hooks: Bei IntelliJ standardmäßig integriert. Bei VS Code Extension nötig. 
+    \end{itemize}
+\end{frame}
+
+
+\begin{frame}
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/pre_commit_hooks_intellij.PNG}\\
+    Pre Commit Hooks sin in IntelliJ standartmäßig vorhanden.\\ Werden durch Plugins erweitert.
+\end{frame}
+
+\begin{frame}{Code-Organisation/Dokumentation}
+    \begin{itemize}
+        \item Anlegen/Generieren einer .gitignore
+        \item Nutzung von Werkzeugen zur Dokumentation (z.B JavaDoc)
+        \item Code-Reviews zusätzlich zum CI/CD Prozess.
+        \item Statische Typisierung: TypeScript anstatt pures JavaScript. Backend Technologieabhängig
+    \end{itemize}
+\end{frame}
+
+% Ende des Dokuments
+\end{document}
