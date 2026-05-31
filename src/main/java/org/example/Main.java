@@ -1,5 +1,4 @@
 import org.example.Line;
-import org.example.Point2D;
 import org.example.Point3D;
 
 void main() {
@@ -9,9 +8,5 @@ void main() {
 
     Line line = new Line(point1, point2);
     System.out.println(line.getLength());
-
-    Point2D point2D1 = new Point2D(3.0,5.5);
-    System.out.println(point2D1.getX());
-    System.out.println(point2D1.getY());
 }
 
