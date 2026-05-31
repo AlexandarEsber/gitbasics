@@ -10,7 +10,7 @@ void main() {
     Line line = new Line(point1, point2);
     System.out.println(line.getLength());
 
-    Point2D point2D1 = new Point2D(3.0,5.5);
+    Point2D point2D1 = new Point2D(10.0,15.5);
     System.out.println(point2D1.getX());
     System.out.println(point2D1.getY());
 }
