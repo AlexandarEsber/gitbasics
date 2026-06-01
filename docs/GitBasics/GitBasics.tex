@@ -1,0 +1,228 @@
+% LaTeX Template für Abgaben an der Universität Stuttgart
+% Autor: Sandro Speth
+% Bei Fragen: Sandro.Speth@iste.uni-stuttgart.de
+%-----------------------------------------------------------
+% Hauptmodul des Templates: Hier können andere Dateien eingebunden werden
+% oder Inhalte direkt rein geschrieben werden.
+% Kompiliere dieses Modul um eine PDF zu erzeugen.
+
+% Dokumentenart. Ersetze 12pt, falls die Schriftgröße anzupassen ist.
+\documentclass{beamer}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}    % Korrekte Ausgabe von Umlauten
+\usepackage{pdfpages}
+\usepackage{float}
+\usepackage{graphicx}
+\usetikzlibrary{automata,positioning,arrows,arrows.meta}
+
+% Einbinden der Pakete, des Headers und der Formatierung.
+% Mit den \include und \input Befehlen können Dateien eingebunden werden:
+% \include: Fügt einen Seitenumbruch nach dem Text ein
+% \input: Fügt KEINEN Seitenumbruch nach dem Text ein
+
+% Counter für das Blatt und die Aufgabennummer.
+% Ersetze die Nummer des Übungsblattes und die Nummer der Aufgabe
+% den Anforderungen entsprechend.
+% Definiert werden die Counter in FormatAndHeader.tex
+% Beachte:
+% \setcounter{countername}{number}: Legt den Wert des Counters fest
+% \stepcounter{countername}: Erhöht den Wert des Counters um 1.
+
+% Beginn des eigentlichen Dokuments
+\begin{document}
+% Nutze den \exercise{Aufgabenname} Befehl, um eine neue Aufgabe zu beginnen.
+% Möchtest du eine Aufgabe in der Nummerierung überspringen, schreibe vor der Aufgabe: \stepcounter{exnum}
+% Möchtest du die Nummer einer Aufgabe auf eine beliebige Zahl x setzen, schreibe vor der Aufgabe: \setcounter{exnum}{x}
+
+\begin{frame}{Klonen des Projektes mit IntelliJ}
+   Hier gibt es paar Möglichkeiten, wie man das machen kann. Folien dazu gibt es auf den nächsten Seiten.
+   \begin{itemize}
+    \item Im Startmenü von IntelliJ mit der Option Clone repository
+    \item In einem bereits offenen Projekt oben auf\\ File -> New -> Project from Version Control
+    \item In einem bereits offenen Projekt oben auf das existierende Projekt und Clone Repository
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{Klonen im Hauptmenü}
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/IntelliJ_start_screen.PNG}\\
+\end{frame}
+
+\begin{frame}{Klonen im bestehenden Projekt}
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/clone_existing_project.PNG}\\
+\end{frame}
+
+\begin{frame}{Klonen im bestehenden Projekt über File}
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/clone_existing_project_file.PNG}\\
+\end{frame}
+
+\begin{frame}{Setzen der URL und Login Daten}
+    Ihr werdet dann aufgefordert, den Link des Repos anzugeben.
+    Ihr solltet hier erstmal mein Beispielprojekt wählen:\\ https://gitlab.com/stupro2026/gitbasics.\\
+    Wenn ihr das Fraunhofer Projekt klont, müsst ihr zusätzlich eure Login Daten von GitLab angeben.
+    Wenn ihr die Option bekommt, dann Trust Project wählen.\\
+    Der Ordner, den ihr für das Projekt wählt, muss leer sein.\\
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/URL_Selection.PNG}
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/Fraunhofer_login.PNG}\\
+\end{frame}
+
+\begin{frame}{IntelliJ Overview}
+   Danach sollte das Projekt offen sein. Für Git gibt es einmal die Ansicht unten
+    in der Sidebar, in der man eine Übersicht über alle Branches sieht und den Verlauf
+    der Commits. Oben in der Sidebar gibt es dann die Ansicht zum Erstellen von Commits.\\
+   \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/IntelliJ_overview.PNG}
+\end{frame}
+
+\begin{frame}{Klonen über die Kommandozeile}
+    Die Schritte bisher können auch über die Kommandozeile ausgeführt werden.
+    Sucht euch dazu einen passenden Ordner und gebt dann folgende Befehle ein.\\
+    \begin{itemize}
+        \item git init
+        \item git clone https://gitlab.com/stupro2026/gitbasics
+    \end{itemize}
+    Das Projekt kann dann einfach mit IntelliJ geöffnet werden. \\
+    \begin{tabbing}
+        
+    \end{tabbing}
+    \footnotesize(für das StuPro entsprechend dann der andere Link.
+    Da werdet ihr dann im Browser Aufgefordert euch einzuloggen.)
+\end{frame}
+
+\begin{frame}
+    Als Nächstes solltet ihr zwei neue Branches erstellen, dann auf beiden neuen Code schreiben, der nachher zu einem Merge Konflikt führt.
+    Dazu dann entsprechend die Änderungen Stagen und Comitten und einen Pull-Request erstellen.
+\end{frame}
+
+\begin{frame}{Erstellen eines neuen Branches}
+    Erstellt euch zunächst einen neuen Branch.
+     Geht dazu auf den Branch Main oben und dann auf:\\
+      main -> New Branch from 'main'.\\
+       Nennt den z.B. nach eurer ST-Nummer, z.B. stXXXXXX-main.
+     \begin{tabbing}
+        
+     \end{tabbing}
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/new_branch.PNG}
+\end{frame}
+
+\begin{frame}{Erstellen von neuem Code}
+    Erstellt euch auf diesem Branch jetzt eine neue Klasse oder Ähnliches.
+    Ich habe jetzt eine Point2D Klasse erstellt und ein Objekt in der Main erzeugt.
+    \vspace{0.5cm}
+    \begin{columns}[c]
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{Screenshots/Poin2D.PNG}
+        \end{column}
+        
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{Screenshots/Main.PNG}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Änderungen comitten und pushen}
+    Wenn ihr fertig seid, könnt ihr dann die Files, die ihr geändert bzw. hinzugefügt habt, links über den Commit View zum Commit stagen. 
+    Dazu einfach den Haken reinmachen.\\
+     Änderungen werden im Code grün markiert und können hier auch wieder rückgängig gemacht werden.
+    Neuer Code wird blau markiert und kann ebenfalls rückgängig gemacht werden.\\
+    Ihr könnt das dann nur comitten oder direkt comitten und pushen.\\
+    \centering
+    \includegraphics[width=0.7\textwidth]{Screenshots/staging.PNG}
+\end{frame}
+
+\begin{frame}{Erst commit dann push}
+    Wenn ihr nur Commits habt, könnt ihr anschließend oben auf dem Branch
+    separat Push auswählen.
+    \begin{tabbing}
+        
+    \end{tabbing}
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/push_after_commit.PNG}
+\end{frame}
+
+\begin{frame}{Pushen}
+    In beiden Fällen landet ihr bei diesem Fenster, wo eure Änderungen nochmal zusammengefasst werden. 
+    Die Änderungen könnt ihr dann auf euren Main Branch pushen.\\
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/commit_and_push.PNG}
+\end{frame}
+
+\begin{frame}{Neue Branches erstellen}
+    Jetzt könnt ihr zwei neue Branches erstellen und in beiden den Code so verändern,
+    dass es nachher zu einem Konflikt kommt.\\
+    Folgt dazu einfach wieder den Folien ab „Erstellen eines neuen Branches”.
+    Hier dann von eurem stXXXXXX-main aus nicht mehr von main.
+    Nennt diese dann auch z.B. stXXXXXX-version1 und stXXXXXX-version2.\\
+    In meinem Fall habe ich einmal das Point2D Objekt aus der Main entfernt und im anderen einfach die Werte des Objektes geändert.
+\end{frame}
+
+\begin{frame}{Merge Request}
+    Entscheidet euch dann für einen von beiden Branches, den ihr zuerst mit eurem stXXXXXX-main Branch mergen wollt.
+    Ihr könnt die jederzeit oben über das Branch Menü mit Checkout wechseln.
+    Um zu mergen, klickt ihr links auf das GitLab Icon.
+    Hier müsst ihr links den branch auswählen,
+    in den gemerged werden soll, und rechts den branch, den ihr mergen wollt.\\
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/merge_request.PNG}
+\end{frame}
+
+\begin{frame}
+    Der zu mergende Branch wechselt dann in einen Merge-Modus,
+    der durch das GitLab-Icon links neben dem Namen gekennzeichnet ist.
+    Sollte dann rechts kein Fenster wie auf dem Screenshot zu sehen sein,
+    einmal auf dem Branch-Menü auf „Show Merge Request in Tool Window” klicken.
+    Über das Punkte-Menü neben Request Review könnt ihr dann über\\
+    Merge Review -> Merge... den Merge abschließen.\\
+    \centering
+    \includegraphics[width=0.7\textwidth]{Screenshots/branch_merge_state.PNG}
+\end{frame}
+
+\begin{frame}{Pull}
+    Da main jetzt geupdated wurde, muss es auch lokal wieder
+    auf den neuesten Stand gebracht werden.
+    Dazu müssen wir einen Pull machen. Das geht in IntelliJ,
+    indem man den entsprechenden Branch über das Branch Menü oben updatet.\\
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/pull.PNG}
+\end{frame}
+
+\begin{frame}{Merge Konflikt lösen}
+    Wenn wir jetzt den zweiten Branch in main mergen würden, würde ein Konflikt erkannt.\\
+    Den müsste man dann auf GitLab lösen, deshalb mache ich es gerne so, 
+    dass ich den Branch, den ich mergen möchte, in IntelliJ merge.
+    Dazu dann einfach auf den Hauptbranch wechseln und im Branch Menü dann
+    Merge Featurebranch into Hauptbranch wählen.\\
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/merge_conflict_merge.PNG}
+\end{frame}
+
+\begin{frame}
+    Anschließend öffnet sich folgendes Fenster.
+    Hier können wir entweder einen von beiden übernehmen,
+    wir wollen den jetzt aber manuell lösen. Dazu wählt man Merge... aus.\\
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/merge_conflict.PNG}
+\end{frame}
+
+\begin{frame}
+    \footnotesize Anschließend öffnet sich ein neues Fenster,
+    in dem wir links den Hauptbranch sehen und rechts den zu mergenden Branch.
+    Hier muss man jetzt entscheiden, was von welchem Branch übernommen wird oder nicht.\\
+    Das kann man über das X bzw. >> Icon machen.
+    Man kann hier im Result in der Mitte aber zusätzlich Code schreiben oder entfernen.
+    Am Ende wird die Version in der Mitte übernommen.
+    Mit Apply bestätigt man den Merge und erzeugt einen Merge Commit. Der muss anschließend noch gepusht werden damit er für alle sichtbar ist. (Siehe Folie: "Erst commit dann Push")\\
+    \centering
+    \includegraphics[width=0.8\textwidth]{Screenshots/merge_tool_window.PNG}
+\end{frame}
+% Ende des Dokuments
+\end{document}
