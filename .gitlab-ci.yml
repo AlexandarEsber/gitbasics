@@ -8,15 +8,20 @@
 stages:
 - build
 - test
+- sonarqube
 - secret-detection
 
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
   SECRET_DETECTION_ENABLED: 'true'
+  SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
+  GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
 
 cache:
+  key: "project-cache-$CI_COMMIT_REF_SLUG"
   paths:
     - .m2/repository
+    - "${SONAR_USER_HOME}/cache"
 
 build-job:
   stage: build
@@ -34,6 +39,18 @@ test-job:
     paths:
       - target/surefire-reports/
     expire_in: 1 week
+
+sonarqube-job:
+  stage: sonarqube
+  image: maven:3.9-eclipse-temurin-21
+  script:
+    - mvn verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+  allow_failure: true
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    - if: $CI_COMMIT_BRANCH == 'master'
+    - if: $CI_COMMIT_BRANCH == 'main'
+    - if: $CI_COMMIT_BRANCH == 'develop'
 
 sast:
   stage: test
